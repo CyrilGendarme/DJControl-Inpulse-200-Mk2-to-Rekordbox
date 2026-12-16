@@ -1,0 +1,25 @@
+{
+  "name": "rekordjog-minilab",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Popuri · RekordJog Minilab: an Arturia MiniLab 3 as a 4-deck FX controller for rekordbox. Everything runs on your computer.",
+  "workspaces": [
+    "packages/*",
+    "apps/web",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "test": "npm run test -w @rekordjog/core",
+    "fixtures": "python scripts/gen_fixtures.py",
+    "dev": "npm run dev -w @rekordjog/web",
+    "build": "npm run build -w @rekordjog/web",
+    "desktop": "npm run build && npm run start -w @rekordjog/desktop",
+    "desktop:dist": "npm run build && npm run dist -w @rekordjog/desktop",
+    "typecheck": "npm run typecheck -w @rekordjog/core && npm run typecheck -w @rekordjog/web && tsc -p apps/desktop/tsconfig.json"
+  },
+  "allowScripts": {
+    "electron": true,
+    "esbuild": true,
+    "@swc/core": true
+  }
+}

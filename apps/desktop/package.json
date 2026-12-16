@@ -1,0 +1,52 @@
+{
+  "name": "@rekordjog/desktop",
+  "productName": "RekordJog Minilab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Popuri RekordJog Minilab (desktop): MiniLab 3 to rekordbox bridge, everything runs locally.",
+  "main": "main.cjs",
+  "scripts": {
+    "build:main": "esbuild src/engine.ts --bundle --platform=node --format=cjs --target=node22 --external:@julusian/midi --external:electron --outfile=dist/engine.cjs",
+    "copy-web": "node scripts/copy-web.cjs",
+    "start": "npm run build:main && npm run copy-web && electron .",
+    "smoke": "npm run build:main && npm run copy-web && electron . --smoke",
+    "dist": "npm run build:main && npm run copy-web && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "@popuri/kit": "file:../../../popuri-kit",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0",
+    "@rekordjog/core": "*",
+    "esbuild": "^0.25.0"
+  },
+  "build": {
+    "appId": "com.popuri.rekordjogminilab",
+    "productName": "RekordJog Minilab",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "dist/**/*",
+      "build/icon.png",
+      "resources/**/*",
+      "web/**/*",
+      "vendor/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "asarUnpack": [
+      "resources/**/*",
+      "**/*.node"
+    ]
+  },
+  "dependencies": {
+    "@julusian/midi": "^3.9.0"
+  }
+}

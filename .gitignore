@@ -2,3 +2,11 @@
 .DS_Store
 *.ini
 *__pycache__
+
+node_modules/
+dist/
+release/
+apps/desktop/web/
+apps/desktop/vendor/
+*.log
+.vite/
