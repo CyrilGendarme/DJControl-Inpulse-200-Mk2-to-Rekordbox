@@ -1,0 +1,27 @@
+# Every push to main: build each target and ship it where its secrets allow (web server, GitHub
+# Release + Microsoft Store, Google Play + App Store). A target without its secrets is built
+# only, with a notice. Pipelines and the secrets checklist: popuri-kit/ci/README.md
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "documentation/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Desktop only, Windows only: the app drives rekordbox through a PowerShell helper, and its
+  # web UI needs the desktop MIDI engine, so it is not deployed as a web app.
+  desktop:
+    uses: CyrilGendarme/popuri-kit/.github/workflows/desktop.yml@main
+    permissions:
+      contents: write
+    with:
+      app-id: rekordjog-minilab
+      prebuild: npm run build
+      os: '["windows-latest"]'
+    secrets: inherit
+
